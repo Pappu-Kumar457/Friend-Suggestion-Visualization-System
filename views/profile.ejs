@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Social App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #764ba2;
+        --secondary-color: #667eea;
+        --light-gray: #f8f9fa;
+        --dark-gray: #6c757d;
+        --white: #ffffff;
+        --border-radius: 12px;
+        --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        --success-color: #28a745;
+        --error-color: #dc3545;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .profile-container {
+        padding: 2rem 0;
+      }
+
+      .profile-card {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+        background-color: var(--white);
+      }
+
+      .profile-header {
+        text-align: center;
+        padding: 2rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .profile-header img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1rem;
+      }
+
+      .profile-details {
+        padding: 2rem;
+      }
+
+      .detail-item {
+        margin-bottom: 1.5rem;
+      }
+
+      .detail-label {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .detail-value {
+        font-size: 1.1rem;
+      }
+
+      /* Friends Grid */
+      .friends-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 15px;
+      }
+
+      .friend-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .friend-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .friend-item img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f8f9fa;
+        margin-bottom: 15px;
+      }
+
+      .friend-info {
+        text-align: center;
+        width: 100%;
+      }
+
+      .friend-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .friend-email {
+        font-size: 0.9rem;
+        color: var(--dark-gray);
+        margin-bottom: 15px;
+        word-break: break-all;
+      }
+
+      .btn-remove {
+        background-color: var(--error-color);
+        border-color: var(--error-color);
+        color: white;
+        width: 100%;
+        padding: 10px 15px; /* Increased padding */
+        border-radius: 50px;
+        transition: var(--transition);
+        font-size: 0.95rem; /* Slightly larger font */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; /* Space between icon and text */
+      }
+
+      .btn-remove:hover {
+        background-color: #c82333;
+        border-color: #c82333;
+        transform: translateY(-2px); /* Add slight lift on hover */
+      }
+
+      .no-friends {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 40px;
+        color: #6c757d;
+      }
+
+      .no-friends i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+      }
+
+      @media (max-width: 768px) {
+        .friends-grid {
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+
+        .profile-header img {
+          width: 120px;
+          height: 120px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .friends-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-header img {
+          width: 100px;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/navbar', {user: user}) %>
+
+    <div class="profile-container">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <!-- Profile Card -->
+            <div class="card profile-card">
+              <div class="profile-header">
+                <img
+                  src="<%= user.profilePicture || 'https://api.dicebear.com/7.x/personas/png?seed=' + user._id %>"
+                  alt="<%= user.firstName %> <%= user.lastName %>'s profile picture"
+                  onerror="this.src='https://api.dicebear.com/7.x/personas/png?seed=<%= user._id %>'"
+                />
+                <h2><%= user.firstName %> <%= user.lastName %></h2>
+              </div>
+              <div class="profile-details">
+                <div class="detail-item">
+                  <div class="detail-label">Email</div>
+                  <div class="detail-value"><%= user.email %></div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">
+                    Friends (<%= user.friends.length %>)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Friends Section -->
+            <div class="card profile-card mt-4">
+              <div class="card-body">
+                <div class="friends-grid" id="friendsList">
+                  <% if (user.friends && user.friends.length > 0) { %> <%
+                  user.friends.forEach(friend => { %>
+                  <div class="friend-item">
+                    <img
+                      src="<%= friend.profilePicture %>"
+                      alt="<%= friend.firstName %> <%= friend.lastName %>'s profile picture"
+                      onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=<%= friend._id %>'"
+                    />
+                    <div class="friend-info">
+                      <span class="friend-name">
+                        <%= friend.firstName %> <%= friend.lastName %>
+                      </span>
+                      <br />
+                      <span class="friend-email"><%= friend.email %></span>
+                      <br />
+                      <br />
+                      <button
+                        class="btn btn-remove"
+                        onclick="removeFriend('<%= friend._id %>')"
+                      >
+                        <i class="fas fa-user-minus"></i>Remove Friend
+                      </button>
+                    </div>
+                  </div>
+                  <% }); %> <% } else { %>
+                  <div class="no-friends">
+                    <i class="fas fa-user-friends"></i>
+                    <h4>No Friends Yet</h4>
+                    <p>Start adding friends to see them here</p>
+                  </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      async function removeFriend(friendId) {
+        if (!confirm("Are you sure you want to remove this friend?")) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/remove-friend/${friendId}`, {
+            method: "DELETE",
+            credentials: "include",
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            alert("Friend removed successfully");
+            window.location.reload();
+          } else {
+            alert(data.message || "Failed to remove friend");
+          }
+        } catch (err) {
+          console.error("Error removing friend:", err);
+          alert("An error occurred while removing friend");
+        }
+      }
+    </script>
+  </body>
+</html>

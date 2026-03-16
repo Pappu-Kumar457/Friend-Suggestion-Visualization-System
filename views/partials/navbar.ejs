@@ -1,0 +1,175 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark"
+  style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)"
+>
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/home">Social App</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 mx-1 rounded" href="/home">
+            <i class="fas fa-home me-2"></i>Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 mx-1 rounded" href="#" id="logout-btn">
+            <i class="fas fa-sign-out-alt me-2"></i>Logout
+          </a>
+        </li>
+        <% if (typeof user !== 'undefined') { %>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle d-flex align-items-center"
+            href="#"
+            id="userDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <img
+              src="<%= user.profilePicture %>"
+              alt="Profile"
+              class="rounded-circle me-2"
+              width="40"
+              height="40"
+            />
+            <span class="d-none d-lg-inline"><%= user.firstName %></span>
+          </a>
+          <ul
+            class="dropdown-menu dropdown-menu-end shadow"
+            aria-labelledby="userDropdown"
+          >
+            <li>
+              <a class="dropdown-item" href="/profile"
+                ><i class="fas fa-user me-2"></i>Profile</a
+              >
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a class="dropdown-item" href="#" id="dropdown-logout-btn"
+                ><i class="fas fa-sign-out-alt me-2"></i>Logout</a
+              >
+            </li>
+          </ul>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .dropdown-menu {
+    border: none;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .dropdown-item {
+    padding: 0.5rem 1.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .dropdown-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 992px) {
+    .navbar-collapse {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      padding: 1rem;
+      margin-top: 0.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-item {
+      margin: 0.3rem 0;
+    }
+
+    .nav-link {
+      padding: 0.75rem 1rem;
+      margin: 0.25rem 0;
+    }
+
+    .dropdown-menu {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .dropdown-item {
+      color: white;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+  }
+</style>
+
+<script>
+  // Handle logout from both buttons
+  function setupLogout(btnId) {
+    document
+      .getElementById(btnId)
+      ?.addEventListener("click", async function (e) {
+        e.preventDefault();
+        try {
+          const response = await fetch("/api/logout", {
+            method: "GET",
+            credentials: "include",
+          });
+          if (response.ok) {
+            window.location.href = "/";
+          } else {
+            console.error("Logout failed");
+          }
+        } catch (error) {
+          console.error("Logout error:", error);
+        }
+      });
+  }
+
+  // Setup both logout buttons
+  document.addEventListener("DOMContentLoaded", function () {
+    setupLogout("logout-btn");
+    setupLogout("dropdown-logout-btn");
+  });
+</script>

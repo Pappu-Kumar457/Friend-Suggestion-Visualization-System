@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Social App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #764ba2;
+        --secondary-color: #667eea;
+        --light-gray: #f8f9fa;
+        --dark-gray: #6c757d;
+        --white: #ffffff;
+        --border-radius: 12px;
+        --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        --success-color: #28a745;
+        --error-color: #dc3545;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .dashboard-container {
+        padding: 2rem 0;
+      }
+
+      .card {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+        background-color: var(--white);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-header {
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+        padding: 1rem 1.5rem;
+        border-bottom: none;
+      }
+
+      .profile-card .profile-header {
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .profile-card .profile-header img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1rem;
+      }
+
+      /* Updated Friends Grid */
+      .friends-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 15px;
+      }
+
+      .friend-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .friend-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .friend-item img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f8f9fa;
+        margin-bottom: 12px;
+      }
+
+      .friend-info {
+        text-align: center;
+      }
+
+      .friend-name {
+        font-weight: 600;
+        display: block;
+        color: #333;
+      }
+
+      .friend-email {
+        font-size: 0.8rem;
+        display: block;
+      }
+
+      .no-friends {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 30px;
+        color: #6c757d;
+      }
+
+      .no-friends i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #764ba2;
+      }
+
+      /* Mutual Friends Grid */
+      .mutual-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+        padding: 10px;
+      }
+
+      .mutual-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .mutual-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .mutual-item img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f8f9fa;
+        margin-bottom: 10px;
+      }
+
+      .mutual-info {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .mutual-name {
+        font-weight: 600;
+        display: block;
+        color: #333;
+      }
+
+      .no-mutuals {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 20px;
+        color: #6c757d;
+      }
+
+      .no-mutuals i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #764ba2;
+      }
+
+      /* Updated Friend Requests */
+      .friend-request-item {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        margin-bottom: 12px;
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      .friend-request-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .friend-request-info {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+      }
+
+      .friend-request-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .friend-request-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+        border: 2px solid #f8f9fa;
+      }
+
+      .friend-request-name {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .friend-request-email {
+        font-size: 0.85rem;
+        color: var(--dark-gray);
+      }
+
+      /* Button Styles */
+      .btn {
+        padding: 8px 16px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.85rem;
+        border-radius: 50px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+
+      .btn-primary,
+      .btn-add,
+      .btn-secondary {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: white !important;
+      }
+
+      .btn-accept {
+        background-color: var(--success-color) !important;
+        border-color: var(--success-color) !important;
+        color: white !important;
+      }
+
+      .btn-reject {
+        background-color: var(--error-color) !important;
+        border-color: var(--error-color) !important;
+        color: white !important;
+      }
+
+      .btn-add:hover {
+        background-color: #5d3a8a !important;
+        border-color: #5d3a8a !important;
+      }
+
+      .btn-accept:hover {
+        background-color: #218838 !important;
+        border-color: #218838 !important;
+      }
+
+      .btn-reject:hover {
+        background-color: #c82333 !important;
+        border-color: #c82333 !important;
+      }
+
+      /* Search Container */
+      .search-container {
+        position: relative;
+        margin-bottom: 1.5rem;
+      }
+
+      .search-container input {
+        padding-left: 3rem;
+        border-radius: var(--border-radius);
+        border: 1px solid #ced4da;
+      }
+
+      .search-container i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--dark-gray);
+      }
+
+      /* People You May Know Section */
+      .people-you-may-know-container {
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 10px;
+      }
+
+      .people-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+      }
+
+      .people-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .people-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f8f9fa;
+        margin-right: 15px;
+      }
+
+      .people-info {
+        flex-grow: 1;
+      }
+
+      .people-name {
+        font-weight: 600;
+        display: block;
+        color: #333;
+      }
+
+      .no-recommendations {
+        text-align: center;
+        padding: 30px;
+        color: #6c757d;
+      }
+
+      .no-recommendations i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #764ba2;
+      }
+
+      /* Custom scrollbar for people container */
+      .people-you-may-know-container::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .people-you-may-know-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .people-you-may-know-container::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+      }
+
+      .people-you-may-know-container::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+      /* Infinite Scroll */
+      .infinite-scroll-container {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 0.5rem;
+      }
+
+      /* Custom scrollbar */
+      .infinite-scroll-container::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .infinite-scroll-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .infinite-scroll-container::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+      }
+
+      .infinite-scroll-container::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .friends-grid,
+        .mutual-grid {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+
+        .dashboard-container {
+          padding: 1rem;
+        }
+
+        .profile-card .profile-header img {
+          width: 80px;
+          height: 80px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .friends-grid,
+        .mutual-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .friend-request-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .friend-request-actions {
+          width: 100%;
+          margin-top: 10px;
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('partials/navbar', {user: user}) %>
+
+    <div class="dashboard-container">
+      <div class="container">
+        <div class="row">
+          <!-- Main Content Column -->
+          <div class="col-lg-8">
+            <!-- Friends Section (Updated) -->
+            <div class="card profile-card mb-4">
+              <div class="profile-header">
+                <img
+                  src="<%= user.profilePicture || 'https://api.dicebear.com/7.x/personas/png?seed=' + user._id %>"
+                  alt="<%= user.firstName %> <%= user.lastName %>'s profile picture"
+                  onerror="this.src='https://api.dicebear.com/7.x/personas/png?seed=<%= user._id %>'"
+                />
+                <h3><%= user.firstName %> <%= user.lastName %></h3>
+                <p class="text-muted"><%= user.email %></p>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">
+                  Your Friends (<span id="friendCount"
+                    ><%= user.friends.length %></span
+                  >)
+                </h5>
+                <div class="friends-grid" id="friendsList">
+                  <% if (user.friends && user.friends.length > 0) { %> <%
+                  user.friends.forEach(friend => { %>
+                  <div class="friend-item">
+                    <img
+                      src="<%= friend.profilePicture %>"
+                      alt="<%= friend.firstName %> <%= friend.lastName %>'s profile picture"
+                      onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=<%= friend._id %>'"
+                    />
+                    <div class="friend-info">
+                      <span class="friend-name">
+                        <%= friend.firstName %> <%= friend.lastName %>
+                      </span>
+                      <span class="friend-email"><%= friend.email %></span>
+                    </div>
+                  </div>
+                  <% }); %> <% } else { %>
+                  <div class="no-friends">
+                    <i class="fas fa-user-friends"></i>
+                    <p>You haven't added any friends yet</p>
+                  </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mutual Connections Section -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Mutual Connections</h5>
+              </div>
+              <div class="card-body">
+                <div class="mutual-grid" id="mutualConnections">
+                  <% if (mutualConnections && mutualConnections.length > 0) { %>
+                  <% mutualConnections.slice(0, 12).forEach(friend => { %>
+                  <div class="mutual-item">
+                    <img
+                      src="<%= friend.profilePicture %>"
+                      alt="<%= friend.firstName %> <%= friend.lastName %>"
+                      onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=<%= friend._id %>'"
+                    />
+                    <div class="mutual-info">
+                      <span class="mutual-name">
+                        <%= friend.firstName %> <%= friend.lastName %>
+                      </span>
+                      <small class="text-muted">
+                        <%= friend.mutualFriends %> mutual friends
+                      </small>
+                    </div>
+                    <button
+                      class="btn btn-sm btn-add mt-2"
+                      onclick="sendFriendRequest('<%= friend._id %>')"
+                    >
+                      Add Friend
+                    </button>
+                  </div>
+                  <% }); %> <% } else { %>
+                  <div class="no-mutuals">
+                    <i class="fas fa-user-friends"></i>
+                    <p>No mutual connections found</p>
+                  </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Column -->
+          <div class="col-lg-4">
+            <!-- Search Card -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Search Users</h5>
+              </div>
+              <div class="card-body">
+                <div class="search-container">
+                  <i class="fas fa-search"></i>
+                  <input
+                    type="text"
+                    id="userSearch"
+                    class="form-control"
+                    placeholder="Search by name or email..."
+                  />
+                </div>
+                <div id="searchResults" class="mt-3"></div>
+              </div>
+            </div>
+
+            <!-- Updated Friend Requests Card -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Friend Requests</h5>
+              </div>
+              <div class="card-body">
+                <% if (receivedRequests && receivedRequests.length > 0) { %>
+                <div id="friendRequestsList">
+                  <% receivedRequests.forEach(request => { %>
+                  <div class="friend-request-item">
+                    <div class="friend-request-info">
+                      <img
+                        src="<%= request.profilePicture || 'https://api.dicebear.com/7.x/personas/svg?seed=' + request._id %>"
+                        alt="<%= request.firstName %> <%= request.lastName %>'s profile picture"
+                        class="friend-request-img"
+                      />
+                      <div>
+                        <div class="friend-request-name">
+                          <%= request.firstName %> <%= request.lastName %>
+                        </div>
+                        <div class="friend-request-email">
+                          <%= request.email %>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="friend-request-actions">
+                      <button
+                        class="btn btn-sm btn-accept"
+                        onclick="respondToRequest('<%= request._id %>', 'accept')"
+                      >
+                        Accept
+                      </button>
+                      <button
+                        class="btn btn-sm btn-reject"
+                        onclick="respondToRequest('<%= request._id %>', 'reject')"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  </div>
+                  <% }); %>
+                </div>
+                <% } else { %>
+                <p class="text-muted text-center py-3">
+                  No pending friend requests
+                </p>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- People You May Know Section -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">People You May Know</h5>
+              </div>
+              <div class="card-body p-0">
+                <div class="people-you-may-know-container">
+                  <% if (generalRecommendations && generalRecommendations.length
+                  > 0) { %> <% generalRecommendations.forEach(friend => { %>
+                  <div class="people-item">
+                    <img
+                      src="<%= friend.profilePicture %>"
+                      alt="<%= friend.firstName %> <%= friend.lastName %>"
+                      class="people-img"
+                      onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=<%= friend._id %>'"
+                    />
+                    <div class="people-info">
+                      <span class="people-name">
+                        <%= friend.firstName %> <%= friend.lastName %>
+                      </span>
+                      <% if (friend.mutualFriends > 0) { %>
+                      <small class="text-muted">
+                        <%= friend.mutualFriends %> mutual friends
+                      </small>
+                      <% } %>
+                    </div>
+                    <button
+                      class="btn btn-sm btn-add"
+                      onclick="sendFriendRequest('<%= friend._id %>')"
+                    >
+                      Add Friend
+                    </button>
+                  </div>
+                  <% }); %> <% } else { %>
+                  <div class="no-recommendations">
+                    <i class="fas fa-user-friends"></i>
+                    <p>No recommendations available</p>
+                  </div>
+                  <% } %>
+                </div>
+                <!-- <button
+                  id="refreshRecommendationsBtn"
+                  class="btn btn-primary mt-3 mx-3"
+                  onclick="refreshRecommendations()"
+                >
+                  Refresh Recommendations
+                </button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <script>
+      // Graph algorithms implementation
+      class SocialGraph {
+        constructor(users, currentUserId) {
+          this.users = users;
+          this.currentUserId = currentUserId;
+          this.graph = this.buildGraph();
+        }
+
+        buildGraph() {
+          const graph = {};
+
+          // Add all users to graph
+          this.users.forEach((user) => {
+            graph[user._id] = {
+              ...user,
+              friends: user.friends.map((f) => f._id || f), // Handle both populated and unpopulated friends
+            };
+          });
+
+          return graph;
+        }
+
+        // BFS implementation to find mutual friends
+        findMutualFriendsBFS() {
+          const currentUser = this.graph[this.currentUserId];
+          if (!currentUser) return [];
+
+          const mutualFriends = [];
+          const visited = new Set();
+          const queue = [...currentUser.friends];
+          visited.add(this.currentUserId);
+
+          while (queue.length > 0) {
+            const friendId = queue.shift();
+
+            if (!visited.has(friendId)) {
+              visited.add(friendId);
+              const friend = this.graph[friendId];
+
+              if (friend) {
+                // Check friends of friends that aren't already direct friends
+                friend.friends.forEach((fofId) => {
+                  if (
+                    !currentUser.friends.includes(fofId) &&
+                    fofId !== this.currentUserId &&
+                    !visited.has(fofId)
+                  ) {
+                    mutualFriends.push(this.graph[fofId]);
+                    visited.add(fofId);
+                  }
+                });
+              }
+            }
+          }
+
+          return mutualFriends;
+        }
+
+        // Dijkstra's algorithm to find shortest path between users
+        findShortestPath(targetUserId) {
+          const distances = {};
+          const previous = {};
+          const queue = new Set();
+
+          // Initialize distances
+          for (const userId in this.graph) {
+            distances[userId] = userId === this.currentUserId ? 0 : Infinity;
+            previous[userId] = null;
+            queue.add(userId);
+          }
+
+          while (queue.size > 0) {
+            // Find node with smallest distance
+            let current = null;
+            let smallestDistance = Infinity;
+
+            for (const userId of queue) {
+              if (distances[userId] < smallestDistance) {
+                smallestDistance = distances[userId];
+                current = userId;
+              }
+            }
+
+            if (current === targetUserId || current === null) break;
+            queue.delete(current);
+
+            // Update distances for neighbors
+            const currentUser = this.graph[current];
+            if (!currentUser) continue;
+
+            for (const neighborId of currentUser.friends) {
+              if (!queue.has(neighborId)) continue;
+
+              const alt = distances[current] + 1; // All edges have weight 1
+              if (alt < distances[neighborId]) {
+                distances[neighborId] = alt;
+                previous[neighborId] = current;
+              }
+            }
+          }
+
+          // Reconstruct path
+          const path = [];
+          let current = targetUserId;
+
+          while (previous[current] !== null) {
+            path.unshift(current);
+            current = previous[current];
+          }
+
+          if (path.length > 0) path.unshift(this.currentUserId);
+          return path.length > 0 ? path : null;
+        }
+      }
+
+      async function refreshRecommendations() {
+        try {
+          const btn = document.getElementById("refreshRecommendationsBtn");
+          btn.disabled = true;
+          btn.innerHTML =
+            '<span class="spinner-border spinner-border-sm"></span> Loading...';
+
+          const response = await fetch("/api/users/recommended");
+          const { mutualConnections, generalRecommendations } =
+            await response.json();
+
+          // Update mutual connections
+          const mutualContainer = document.getElementById("mutualConnections");
+          mutualContainer.innerHTML =
+            mutualConnections.length > 0
+              ? mutualConnections
+                  .slice(0, 12)
+                  .map(
+                    (friend) => `
+              <div class="mutual-item">
+                <img src="${friend.profilePicture}" 
+                     alt="${friend.firstName} ${friend.lastName}"
+                     onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=${friend._id}'">
+                <div class="mutual-info">
+                  <span class="mutual-name">${friend.firstName} ${friend.lastName}</span>
+                  <small class="text-muted">${friend.mutualFriends} mutual friends</small>
+                </div>
+                <button class="btn btn-sm btn-add mt-2" 
+                        onclick="sendFriendRequest('${friend._id}')">
+                  Add Friend
+                </button>
+              </div>
+            `
+                  )
+                  .join("")
+              : `
+            <div class="no-mutuals">
+              <i class="fas fa-user-friends"></i>
+              <p>No mutual connections found</p>
+            </div>
+          `;
+
+          // Update general recommendations
+          const generalContainer = document.getElementById(
+            "generalRecommendations"
+          );
+          generalContainer.innerHTML =
+            generalRecommendations.length > 0
+              ? generalRecommendations
+                  .slice(0, 12)
+                  .map(
+                    (friend) => `
+              <div class="mutual-item">
+                <img src="${friend.profilePicture}" 
+                     alt="${friend.firstName} ${friend.lastName}"
+                     onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed=${friend._id}'">
+                <div class="mutual-info">
+                  <span class="mutual-name">${friend.firstName} ${friend.lastName}</span>
+                </div>
+                <button class="btn btn-sm btn-add mt-2" 
+                        onclick="sendFriendRequest('${friend._id}')">
+                  Add Friend
+                </button>
+              </div>
+            `
+                  )
+                  .join("")
+              : `
+            <div class="no-mutuals">
+              <i class="fas fa-user-friends"></i>
+              <p>No recommendations available</p>
+            </div>
+          `;
+        } catch (error) {
+          console.error("Error refreshing recommendations:", error);
+          alert("Failed to refresh recommendations");
+        } finally {
+          const btn = document.getElementById("refreshRecommendationsBtn");
+          btn.disabled = false;
+          btn.textContent = "Refresh Recommendations";
+        }
+      }
+
+      // DOM and API functions
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize infinite scroll for recommended friends
+        const recommendedContainer =
+          document.getElementById("recommendedFriends");
+        let isLoading = false;
+        let page = 1;
+
+        recommendedContainer.addEventListener(
+          "scroll",
+          _.throttle(async function () {
+            if (
+              isLoading ||
+              recommendedContainer.scrollTop +
+                recommendedContainer.clientHeight <
+                recommendedContainer.scrollHeight - 100
+            ) {
+              return;
+            }
+
+            isLoading = true;
+            try {
+              const response = await fetch(
+                `/api/users/recommended?page=${page}`
+              );
+              const data = await response.json();
+
+              if (data.length > 0) {
+                data.forEach((user) => {
+                  const userElement = createRecommendedUserElement(user);
+                  recommendedContainer.appendChild(userElement);
+                });
+                page++;
+              }
+            } catch (error) {
+              console.error("Error loading more users:", error);
+            } finally {
+              isLoading = false;
+            }
+          }, 500)
+        );
+
+        // Initialize search functionality
+        const searchInput = document.getElementById("userSearch");
+        searchInput.addEventListener(
+          "input",
+          _.debounce(async function (e) {
+            const query = e.target.value.trim();
+            if (query.length < 2) {
+              document.getElementById("searchResults").innerHTML = "";
+              return;
+            }
+
+            try {
+              const response = await fetch(
+                `/api/users/search?q=${encodeURIComponent(query)}`
+              );
+              const results = await response.json();
+              displaySearchResults(results);
+            } catch (error) {
+              console.error("Search error:", error);
+            }
+          }, 300)
+        );
+      });
+
+      function createRecommendedUserElement(user) {
+        const div = document.createElement("div");
+        div.className =
+          "d-flex justify-content-between align-items-center mb-3";
+        div.innerHTML = `
+          <div class="d-flex align-items-center">
+            <img src="${
+              user.profilePicture ||
+              "https://api.dicebear.com/7.x/personas/svg?seed=" + user._id
+            }" 
+                 alt="${user.firstName} ${
+          user.lastName
+        }'s profile picture" class="rounded-circle me-2" width="40" height="40">
+            <div>
+              <div>${user.firstName} ${user.lastName}</div>
+              ${
+                user.mutualFriends > 0
+                  ? `<small class="text-muted">${user.mutualFriends} mutual friends</small>`
+                  : ""
+              }
+            </div>
+          </div>
+          <button class="btn btn-sm btn-add" onclick="sendFriendRequest('${
+            user._id
+          }')">
+            Add Friend
+          </button>
+        `;
+        return div;
+      }
+
+      function displaySearchResults(results) {
+        const container = document.getElementById("searchResults");
+
+        if (results.length === 0) {
+          container.innerHTML = '<p class="text-muted">No users found</p>';
+          return;
+        }
+
+        container.innerHTML = "";
+        results.forEach((user) => {
+          const div = document.createElement("div");
+          div.className =
+            "d-flex justify-content-between align-items-center mb-3";
+          div.innerHTML = `
+            <div class="d-flex align-items-center">
+              <img src="${
+                user.profilePicture ||
+                "https://api.dicebear.com/7.x/personas/svg?seed=" + user._id
+              }" 
+                   alt="${user.firstName} ${
+            user.lastName
+          }'s profile picture" class="rounded-circle me-2" width="40" height="40">
+              <div>
+                <div>${user.firstName} ${user.lastName}</div>
+                <small class="text-muted">${user.email}</small>
+              </div>
+            </div>
+            <button class="btn btn-sm ${
+              user.isFriend ? "btn-secondary disabled" : "btn-add"
+            }" 
+                    onclick="${
+                      user.isFriend ? "" : `sendFriendRequest('${user._id}')`
+                    }">
+              ${user.isFriend ? "Friends" : "Add Friend"}
+            </button>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      async function findMutualFriends() {
+        try {
+          const btn = document.getElementById("findMutualsBtn");
+          btn.disabled = true;
+          btn.innerHTML =
+            '<span class="spinner-border spinner-border-sm"></span> Loading...';
+
+          const response = await fetch("/api/users/recommended");
+          const recommendedFriends = await response.json();
+
+          const container = document.getElementById("mutualFriends");
+          container.innerHTML = "";
+
+          if (recommendedFriends.length === 0) {
+            container.innerHTML = `
+              <div class="no-mutuals">
+                <i class="fas fa-user-friends"></i>
+                <p>No mutual connections found</p>
+              </div>
+            `;
+            return;
+          }
+
+          recommendedFriends.slice(0, 12).forEach((friend) => {
+            const div = document.createElement("div");
+            div.className = "mutual-item";
+            div.innerHTML = `
+              <img
+                src="${
+                  friend.profilePicture ||
+                  `https://api.dicebear.com/7.x/personas/svg?seed=${friend._id}`
+                }"
+                alt="${friend.firstName} ${friend.lastName}"
+                onerror="this.src='https://api.dicebear.com/7.x/personas/svg?seed='+this.alt"
+              />
+              <div class="mutual-info">
+                <span class="mutual-name">${friend.firstName} ${
+              friend.lastName
+            }</span>
+                ${
+                  friend.mutualFriends > 0
+                    ? `<small class="text-muted">${friend.mutualFriends} mutual friends</small>`
+                    : ""
+                }
+              </div>
+              <button 
+                class="btn btn-sm btn-add mt-2"
+                onclick="sendFriendRequest('${friend._id}')"
+              >
+                Add Friend
+              </button>
+            `;
+            container.appendChild(div);
+          });
+        } catch (error) {
+          console.error("Error finding mutual friends:", error);
+          alert("Failed to load mutual connections");
+        } finally {
+          const btn = document.getElementById("findMutualsBtn");
+          btn.disabled = false;
+          btn.textContent = "Refresh Recommendations";
+        }
+      }
+
+      async function sendFriendRequest(userId) {
+        try {
+          const response = await fetch(`/api/send-friend-request/${userId}`, {
+            method: "POST",
+            credentials: "include",
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            alert("Friend request sent!");
+            window.location.reload();
+          } else {
+            alert(data.message);
+          }
+        } catch (err) {
+          console.error("Error sending friend request:", err);
+          alert("An error occurred");
+        }
+      }
+
+      async function respondToRequest(userId, action) {
+        try {
+          const endpoint =
+            action === "accept"
+              ? `/api/accept-friend-request/${userId}`
+              : `/api/reject-friend-request/${userId}`;
+
+          const response = await fetch(endpoint, {
+            method: "POST",
+            credentials: "include",
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            window.location.reload();
+          } else {
+            alert(data.message);
+          }
+        } catch (err) {
+          console.error("Error responding to request:", err);
+          alert("An error occurred");
+        }
+      }
+
+      async function updateFriendList() {
+        try {
+          const response = await fetch("/api/friends", {
+            credentials: "include",
+          });
+          const friends = await response.json();
+
+          const container = document.getElementById("friendsList");
+          container.innerHTML = friends
+            .map(
+              (friend) => `
+            <div class="friend-item">
+              <img src="${
+                friend.profilePicture ||
+                "https://api.dicebear.com/7.x/personas/svg?seed=" + friend._id
+              }" 
+                   alt="${friend.firstName} ${
+                friend.lastName
+              }'s profile picture">
+              <span>${friend.firstName} ${friend.lastName}</span>
+            </div>
+          `
+            )
+            .join("");
+        } catch (error) {
+          console.error("Error updating friend list:", error);
+        }
+      }
+    </script>
+  </body>
+</html>
